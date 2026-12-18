@@ -156,6 +156,17 @@ jobs:
           echo "ERROR: SSH is not reachable through WireGuard."
           exit 1
 
+      - name: Validate SSH secret
+        env:
+          DEPLOY_SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_PRIVATE_KEY }}
+        run: |
+          if [ -z "$DEPLOY_SSH_PRIVATE_KEY" ]; then
+            echo "ERROR: DEPLOY_SSH_PRIVATE_KEY fehlt"
+            exit 1
+          fi
+
+          echo "SSH private key is available."
+
       - name: Start SSH agent
         uses: webfactory/ssh-agent@v0.9.0
         with:
