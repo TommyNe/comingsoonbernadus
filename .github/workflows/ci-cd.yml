@@ -96,7 +96,7 @@ jobs:
           WG_ENDPOINT: ${{ secrets.WG_ENDPOINT }}
           WG_CLIENT_ADDRESS: ${{ vars.WG_CLIENT_ADDRESS }}
         run: |
-          : "${WG_CLIENT_ADDRESS:?WG_CLIENT_ADDRESS muss gesetzt sein}"
+          : "${{secrets.WG_CLIENT_ADDRESS}}"
           sudo install -d -m 700 /etc/wireguard
 
           sudo tee /etc/wireguard/wg0.conf > /dev/null <<EOF
