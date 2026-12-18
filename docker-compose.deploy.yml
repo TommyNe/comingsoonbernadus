@@ -1,0 +1,21 @@
+name: comingsoon
+
+services:
+  web:
+    image: ${APP_IMAGE:?APP_IMAGE muss gesetzt sein}
+    restart: unless-stopped
+    networks:
+      - traefik_public
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik_public"
+      - "traefik.http.routers.comingsoon.rule=Host(`${APP_DOMAIN:?APP_DOMAIN muss gesetzt sein}`)"
+      - "traefik.http.routers.comingsoon.entrypoints=websecure"
+      - "traefik.http.routers.comingsoon.tls=true"
+      - "traefik.http.routers.comingsoon.tls.certresolver=le"
+      - "traefik.http.routers.comingsoon.service=comingsoon"
+      - "traefik.http.services.comingsoon.loadbalancer.server.port=8080"
+
+networks:
+  traefik_public:
+    external: true
