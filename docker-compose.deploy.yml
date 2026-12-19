@@ -9,7 +9,7 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=traefik_public"
-      - "traefik.http.routers.comingsoon.rule=Host(`${APP_DOMAIN:?APP_DOMAIN muss gesetzt sein}`)"
+      - "traefik.http.routers.comingsoon.rule=Host(`${APP_DOMAIN:?APP_DOMAIN muss gesetzt sein}`) || Host(`www.${APP_DOMAIN}`)"
       - "traefik.http.routers.comingsoon.entrypoints=websecure"
       - "traefik.http.routers.comingsoon.tls=true"
       - "traefik.http.routers.comingsoon.tls.certresolver=le"
